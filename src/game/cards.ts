@@ -10,4 +10,5 @@ diamonds:['30.20','30.28','30.34','30.40','30.59','31.04','34.08','34.20','34.28
 const value=(r:Rank)=>r==='A'?1:r==='J'?11:r==='Q'?12:r==='K'?13:Number(r);
 export const DECK:Card[]=(Object.keys(stamp) as Suit[]).flatMap(suit=>ranks.map((rank,i)=>({id:`${rank}-${suit}`,rank,suit,value:value(rank),image:`${(import.meta.env?.BASE_URL||'/')}cards/Screenshot 2026-12-04 at 14.${stamp[suit][i]}.png`})));
 export const BACK=`${(import.meta.env?.BASE_URL||'/')}cards/Screenshot 2026-12-04 at 14.41.05.png`;
+export function cardAssetUrl(path:string){const base=import.meta.env.BASE_URL||'/';if(/^(https?:|data:)/i.test(path)||path.startsWith(base))return path;return `${base}${path.replace(/^\/+/, '')}`}
 export function shuffle<T>(items:T[],random=Math.random):T[]{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
