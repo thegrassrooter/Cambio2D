@@ -18,3 +18,6 @@ test('stick removes matching card or adds a penalty card on mismatch out of turn
 
 test('King allows an opponent-only peek and an optional blind swap',()=>{let g=begin();g={...g,draw:[card('K','clubs')]};g=act(g,'p0',{type:'draw'});g=act(g,'p0',{type:'use-ability'});g=act(g,'p0',{type:'peek-opponent',targetId:'p1',targetIndex:2});assert.deepEqual(g.inspected.p0,[2]);const theirs=g.players[1].hand[2].id;g=act(g,'p0',{type:'king-swap',targetId:'p1',targetIndex:2,cardIndex:1});assert.equal(g.players[0].hand[1].id,theirs);assert.equal(g.turn,1)});
 test('King can keep the hand after an opponent peek',()=>{let g=begin();g={...g,draw:[card('K','clubs')]};g=act(g,'p0',{type:'draw'});g=act(g,'p0',{type:'use-ability'});g=act(g,'p0',{type:'peek-opponent',targetId:'p1',targetIndex:2});g=act(g,'p0',{type:'finish-ability'});assert.equal(g.turn,1);assert.equal(g.phase,'draw')});
+
+test('face card values are ten points each',()=>{assert.equal(card('J').value,10);assert.equal(card('Q').value,10);assert.equal(card('K').value,10);assert.equal(valueTotal([card('J'),card('Q'),card('K')]),30)});
+test('stick is unavailable while a special ability is active',()=>{let g=begin();g={...g,draw:[card('8','clubs')]};g=act(g,'p0',{type:'draw'});g=act(g,'p0',{type:'use-ability'});assert.equal(g.phase,'target');assert.throws(()=>act(g,'p0',{type:'stick',cardIndex:0}),/unavailable/)});
