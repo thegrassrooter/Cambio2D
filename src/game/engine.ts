@@ -2,7 +2,7 @@ import {DECK,shuffle,type Card} from './cards.ts';
 export type Player={id:string;name:string;connected:boolean;ready:boolean;hand:Card[]};
 export type Phase='lobby'|'inspect'|'draw'|'action'|'target'|'final-turns'|'results';
 export type Ability='peek-self'|'peek-opponent'|'blind-swap'|'king-peek';
-export type Game={players:Player[];draw:Card[];discard:Card[];turn:number;phase:Phase;drawn?:Card;drawnFrom?:'draw'|'discard';ability?:Ability;inspected:Record<string,number[]>;playersInspected:string[];abilityProgress:Record<string,{self:boolean;other:boolean}>;cambioBy?:string;finalTurns:number;winner?:string[]};
+export type Game={publicEvent?:{id:string;type:'wrong-stick';playerId:string;playerName:string;rank:string;suit:string};players:Player[];draw:Card[];discard:Card[];turn:number;phase:Phase;drawn?:Card;drawnFrom?:'draw'|'discard';ability?:Ability;inspected:Record<string,number[]>;playersInspected:string[];abilityProgress:Record<string,{self:boolean;other:boolean}>;cambioBy?:string;finalTurns:number;winner?:string[]};
 export const abilityFor=(c:Card):Ability|undefined=>['7','8'].includes(c.rank)?'peek-self':['9','10'].includes(c.rank)?'peek-opponent':['J','Q'].includes(c.rank)?'blind-swap':c.rank==='K'?'king-peek':undefined;
 export function startGame(players:Player[],random=Math.random):Game{if(players.length<2||players.length>8)throw Error('A room needs 2–8 players.');const deck=shuffle(DECK,random),ps=players.map(p=>({...p,hand:deck.splice(0,4)}));const up=deck.pop()!;return{players:ps,draw:deck,discard:[up],turn:0,phase:'inspect',inspected:{},playersInspected:[],abilityProgress:{},finalTurns:0}}
 export function valueTotal(hand:Card[]){return hand.reduce((n,c)=>n+c.value,0)}
